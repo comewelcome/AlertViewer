@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  grafana-alerts-app:
+    container_name: grafana_alerts_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    user: "${UID}:${GID}"
+    restart: unless-stopped
